@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Wallet Balance</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; color: #111827; }
+    .card { border: 1px solid #d1d5db; border-radius: 12px; padding: 20px; background: #f9fafb; }
+    label { display: block; font-weight: 700; margin: 12px 0 6px; }
+    input, button, pre { width: 100%; box-sizing: border-box; }
+    input, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font: inherit; }
+    button { background: #1d4ed8; color: #fff; border: 0; cursor: pointer; margin-top: 14px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow: auto; }
+    .warning { margin-top: 12px; color: #92400e; }
+  </style>
+</head>
+<body>
+  <h1>Get business wallet balance</h1>
+  <p>Fetch the live or isolated test wallet selected by the business secret key.</p>
+  <div class="card">
+    <label for="secretKey">Business secret key</label>
+    <input id="secretKey" type="password" placeholder="sk_test_xxxxx" autocomplete="off">
+    <button id="run" type="button">Get wallet balance</button>
+    <p class="warning"><strong>Server-side only:</strong> this browser form is a local testing harness. Never expose a secret key in production frontend code.</p>
+  </div>
+  <h2>Response</h2>
+  <pre id="output">{}</pre>
+  <script>
+    document.getElementById('run').addEventListener('click', async function () {
+      const output = document.getElementById('output');
+      const key = document.getElementById('secretKey').value.trim();
+      if (!key) {
+        output.textContent = 'Enter a business secret key.';
+        return;
+      }
+
+      output.textContent = 'Loading...';
+      try {
+        const response = await fetch('https://api.tsara.ng/v1/wallet', {
+          headers: { Authorization: 'Bearer ' + key }
+        });
+        const text = await response.text();
+        try {
+          output.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch (error) {
+          output.textContent = text;
+        }
+      } catch (error) {
+        output.textContent = 'Request failed: ' + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

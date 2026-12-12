@@ -82,6 +82,7 @@ Folder:
 - `fiat/`
 
 Files:
+- `wallet-balance.html` - example `GET /v1/wallet` integration for live and test business wallets
 - `business-wallet-transfers.html` - examples for `POST /v1/transfers`, transfer status, name enquiry, and bank listing
 - `transfers.html` - reserved-account examples for `POST /v1/fiat/transfers`, transfer status, name enquiry, and bank listing
 
@@ -118,7 +119,24 @@ Files:
 - `webhook-attempts.html` - example `GET /v1/webhook/refund-attempts` integration
 - `webhook-logs.html` - example `GET /v1/webhook/refund-logs` integration
 
-### 10. Official SDKs
+### 10. Webhooks
+Verify signed events and route every currently supported business webhook family.
+
+Folder:
+- `webhooks/`
+
+Files:
+- `events.html` - event catalogue for payment, incoming transfer, refund, payout, and test events
+- `webhook.php` - generic PHP handler with HMAC-SHA512 signature verification and event routing
+
+Supported event names:
+- `payment.success`, `payment.failed`, `payment.timeout`, `payment.dispute`
+- `transfer.received`
+- `refund.pending`, `refund.processing`, `refund.successful`, `refund.failed`
+- `payout.item.processing`, `payout.item.successful`, `payout.item.failed`, `payout.batch.completed`
+- `webhook.test`
+
+### 11. Official SDKs
 Install and use the official PHP, Node.js, and browser Checkout packages.
 
 Folder:
@@ -129,12 +147,13 @@ Files:
 - `node-starter/` - runnable Node.js Checkout, status, and webhook example
 - `php-starter/` - runnable PHP Checkout, status, and webhook example
 
-### 11. Navigation
+### 12. Navigation
 Open `index.html` in the repo root to jump into the examples quickly.
 
 ## Current API direction
 
 Canonical routes used in this repo:
+- `GET https://api.tsara.ng/v1/wallet`
 - `POST https://api.tsara.ng/v1/checkout`
 - `POST https://api.tsara.ng/v1/customers`
 - `GET https://api.tsara.ng/v1/customers`

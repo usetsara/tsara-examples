@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tsara Webhook Events</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; color: #111827; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #d1d5db; border-radius: 12px; padding: 18px; background: #f9fafb; }
+    code { background: #e5e7eb; padding: 2px 6px; border-radius: 4px; }
+    li { margin: 8px 0; }
+    .notice { border-left: 4px solid #ea580c; padding: 12px 16px; background: #fff7ed; }
+  </style>
+</head>
+<body>
+  <h1>Webhook event catalogue</h1>
+  <p>Read the raw body, verify <code>X_TSARA_SIGNATURE</code> with HMAC-SHA512, store the event idempotently, then return a <code>2xx</code> response.</p>
+  <p class="notice">Use your dedicated <code>whsec_live_...</code> or <code>whsec_test_...</code> secret. Do not verify webhooks with a public key or expose the secret in browser code.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Payments</h2>
+      <ul>
+        <li><code>payment.success</code></li>
+        <li><code>payment.failed</code></li>
+        <li><code>payment.timeout</code></li>
+        <li><code>payment.dispute</code></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Incoming transfers</h2>
+      <ul><li><code>transfer.received</code></li></ul>
+    </section>
+    <section class="card">
+      <h2>Refunds</h2>
+      <ul>
+        <li><code>refund.pending</code></li>
+        <li><code>refund.processing</code></li>
+        <li><code>refund.successful</code></li>
+        <li><code>refund.failed</code></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Payouts</h2>
+      <ul>
+        <li><code>payout.item.processing</code></li>
+        <li><code>payout.item.successful</code></li>
+        <li><code>payout.item.failed</code></li>
+        <li><code>payout.batch.completed</code></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Testing</h2>
+      <ul><li><code>webhook.test</code></li></ul>
+    </section>
+  </div>
+
+  <h2>PHP handler</h2>
+  <p>See <a href="webhook.php">the generic PHP webhook handler</a> for signature verification and event routing.</p>
+</body>
+</html>
